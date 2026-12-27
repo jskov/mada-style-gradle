@@ -105,7 +105,8 @@ public class CheckstyleConfigurator {
     private Path getActiveConfigfile() {
         String configPath = checkstyleConfig.configPath();
         if (configPath != null) {
-            return configExtractor.getLocalFileFromConfigPath(configPath);
+            return configExtractor.getLocalFileFromConfigPath(
+                    configPath, project.getRootDir().toPath());
         } else {
             return defaultConfigFile;
         }

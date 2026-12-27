@@ -76,6 +76,7 @@ By default uses [this configuration](./src/main/resources/config/checkstyle/chec
  Boolean flag to control scanning of generated source files
 * `dk.mada.style.checkstyle.config-path = null`  
  Optional path to an alternative checkstyle configuration file  
+ Relative paths are resolved from the root project directory, including when Checkstyle runs in a subproject.
  This can be a URL; the content will be downloaded and cached (so if you want to update the content, you must change the URL)
  Note that the configDir is set to the folder where the mada config and suppressions files are stored.
 

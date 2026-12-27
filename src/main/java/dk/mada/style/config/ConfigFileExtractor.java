@@ -11,7 +11,6 @@ import java.net.http.HttpResponse.BodyHandlers;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
@@ -84,11 +83,22 @@ public final class ConfigFileExtractor {
      * @return a local file reference
      */
     public Path getLocalFileFromConfigPath(String path) {
+        return getLocalFileFromConfigPath(path, Path.of(""));
+    }
+
+    /**
+     * Resolves relative file paths against a given directory before checking and returning them.
+     *
+     * @param path the local path to a file, or a URL to a remote file
+     * @param baseDir the directory for relative file paths
+     * @return a local file reference
+     */
+    public Path getLocalFileFromConfigPath(String path, Path baseDir) {
         if (path.startsWith("http://") || path.startsWith("https://")) {
             String safePath = path.replaceAll("[^a-zA-Z0-9.-]", "_");
             return lazyGetLocalFile(safePath, checksum(path), () -> fetchUrlContent(path));
         } else {
-            Path f = Paths.get(path);
+            Path f = baseDir.resolve(path);
             if (Files.isRegularFile(f)) {
                 return f;
             }
